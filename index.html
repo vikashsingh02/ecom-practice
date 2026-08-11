@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom Ecom</title>
+    <style>
+        html,body{
+            height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+
+
+        }
+        body{
+            background-color: black;
+            padding: 20px;
+        }
+        nav{
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: rgb(139, 139, 139);
+            height: 80px;
+            border-radius: 30px;
+            /* margin: 20px; */
+        }
+        button{
+            font-size: 18px;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 10px;
+
+        }
+        main{
+           padding: 20px;
+           display: flex;
+           position: relative;
+           height: 100%;
+        }
+        .mainpage{
+            position: relative;
+          height: 100%;
+        }
+        .products{
+              display: flex;
+        gap: 30px;
+    flex-wrap: wrap;
+   
+        }
+        .product{
+            background-color: whitesmoke;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 10px;
+            height: 490px;
+            width: 19rem;
+               
+        }
+        .form{
+            background-color: rgba(0, 0, 0, 0.502);
+           display: none;
+           align-items: center;
+           justify-content: center;
+            padding: 10px;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            height: 100%;
+            width: 100%;
+            flex-direction: column;
+        }
+        form{
+              border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            
+            padding: 15px;
+            gap:10px;
+            border: 1px solid rgb(241, 241, 241);
+            /* height: 300px; */
+            width: 300px;
+           color: white;
+           
+        }
+        form h1{
+            color: white;
+            text-transform: capitalize;
+            text-align: center;
+        }
+        label{
+            text-transform:capitalize;
+            font-size: 22px;
+        }
+        input{
+            padding: 5px;
+            font-size: 20px;
+        }
+        .close{
+            color: white;
+            font-size: 32px;
+        }
+        .productimg{
+            height: 300px;
+            width: 100%;
+        }
+     
+       
+    </style>
+</head>
+<body>
+    <nav><div class="logo"><h1>Babujikidukan</h1></div>
+        <button class="crt">Create products</button>
+       
+    </nav>
+    <div class="mainpage">
+    <main>
+       <div class="products">
+         
+       </div>
+        
+
+        
+       
+    </main>
+     <h1>X</h1>
+     <div class="form">
+        <h1 class="close">X</h1>
+                <form>
+                    <h1>add product</h1>
+                    <label>image</label>
+                    <input required type="text">
+                     <label>Name of product</label>
+                    <input required type="text">
+                      <label>Price of product</label>
+                    <input required type="number">
+                    <button class="sbmit">submit</button>
+                </form>
+            </div>
+            </div>
+</body>
+<script>
+    let create = document.querySelector(".crt");
+  let formm = document.querySelector(".form");
+  let product = document.querySelector(".products");
+
+   let close = document.querySelector(".close");
+let dataform = document.querySelector("form");
+
+const arr =[];
+let newindx = null;
+function ui(){
+    
+    product.innerHTML="";
+arr.forEach((elem, index)=>{
+     product.innerHTML += `<div class="product">
+            
+            <img class="productimg" src="${elem.productimg}" alt="">
+            <h1>${elem.Nameofproduct}</h1>
+            <h2>${elem.price}$</h2>
+            <div class="bttns">
+                <button onclick="update('${elem.Nameofproduct}')">Edit</button>
+                <button onclick="dlt('${index}')">delete</button>
+
+            </div>
+        </div>`
+
+
+});
+}
+
+
+dataform.addEventListener("submit",()=>{
+    event.preventDefault();
+    console.log("helloji");
+   
+
+      let productimg = event.target[0].value;
+      let Nameofproduct = event.target[1].value;
+      let price = event.target[2].value;
+ 
+if(productimg ==="" || Nameofproduct ==="" ||price ==="" ){
+    alert()
+}
+
+
+      let prodctdata= {
+        productimg,
+       Nameofproduct,
+         price
+      };
+
+
+      if(newindx!== null){
+           arr[newindx] = prodctdata;
+           newindx = null;
+           
+      }
+      else{
+        arr.push(prodctdata);
+      }
+      
+      
+      
+      ui();
+     dataform.reset();
+     formm.style.display="none";
+})
+
+
+
+
+
+
+    create.addEventListener("click",()=>{
+     formm.style.display="flex";
+    })
+    close.addEventListener("click",()=>{
+     formm.style.display="none";
+    })
+
+
+    update = (name)=>{
+     formm.style.display="flex";
+   let pro = arr.find((elem)=> elem.Nameofproduct === name);
+     newindx= arr.findIndex((elem)=> elem.Nameofproduct === name);
+   dataform[0].value = pro.productimg;
+   dataform[1].value = pro.Nameofproduct;
+    dataform[2].value = pro.price;
+ 
+
+}
+
+let dlt = (index)=>{
+   arr.splice(index,1);
+   ui();
+}
+
+</script>
+</html>
